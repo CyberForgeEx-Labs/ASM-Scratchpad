@@ -49,7 +49,7 @@ To get the most out of this repository, you'll need:
 
 3. **Compile and Run an Example**:
    - Go to a specific example folder.
-   - Assemble the code: `nasm -f elf32 example.asm -o example.o`
+   - Assemble the code: `nasm -f elf32 example.asm -o example.o` (changed the switch based on architecture)
    - Link: `ld example.o -o example`.
    - Run: `./example`.
    - Debug: `gdb -q ./example`.
@@ -84,12 +84,12 @@ Assembly-Security-Practices/
 ```
 
 Each subfolder contains:
-- `.s` files: Assembly source code with detailed comments.
+- `.asm` files: Assembly source code with detailed comments.
 - `README.md`: Topic-specific explanations, security notes, and run instructions.
 
 ## Inspiration
 
-This project draws heavily from *The Art of Exploitation* by Jon Erickson, a seminal book on low-level security. It adapts concepts from the book into standalone Assembly practices, encouraging users to explore exploitation techniques ethically.
+Main inspiration from *The Art of Exploitation* by Jon Erickson, a seminal book on low-level security. It adapts concepts from the book into standalone Assembly practices, encouraging users to explore exploitation techniques ethically.
 
 ## Resources
 
@@ -100,6 +100,6 @@ This project draws heavily from *The Art of Exploitation* by Jon Erickson, a sem
 
 The code in this repository is for learning only. Misuse for malicious purposes is strictly prohibited and may violate laws. Always conduct security research ethically and legally.
 
-For questions or feedback, open an issue or contact the maintainer.
+For questions or feedback, open an issue or contact me [mail](vasandilaksan@gmail.com).
 
 Happy coding and stay secure!
