@@ -39,12 +39,12 @@ To get the most out of this repository, you'll need:
 
 1. **Clone the Repository**:
    ```console
-   git clone https://github.com/CyberForgeEx/Assembly-Security-Practices.git
+   git clone https://github.com/CyberForgeEx/ASM-Scratchpad.git
    ```
 
 2. **Navigate to the Project**:
    ```console
-   cd Assembly-Security-Practices
+   cd ASM-Scratchpad
    ```
 
 3. **Compile and Run an Example**:
@@ -63,7 +63,7 @@ To get the most out of this repository, you'll need:
 ## Repository Structure
 
 ```
-Assembly-Security-Practices/
+ASM-Scratchpad/
 ├── basics/
 │   ├── hello-world/          # Simple output via system calls
 │   ├── registers/            # Manipulating CPU registers
