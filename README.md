@@ -1,5 +1,5 @@
 <h1 align="center">
-  Assembly Security Practices
+  ASM-Scratchpad
 </h1>
 
 A collection of Assembly language practice code focused on understanding system calls, memory architecture, and low-level mechanics as a foundation for security analysis. This repository is inspired by *The Art of Exploitation* by Jon Erickson, which emphasizes hands-on learning of low-level programming to uncover vulnerabilities and build secure systems.
