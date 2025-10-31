@@ -100,6 +100,6 @@ Main inspiration from *The Art of Exploitation* by Jon Erickson, a seminal book 
 
 The code in this repository is for learning only. Misuse for malicious purposes is strictly prohibited and may violate laws. Always conduct security research ethically and legally.
 
-For questions or feedback, open an issue or contact me [mail](vasandilaksan@gmail.com).
+For questions or feedback, open an issue or contact me <mail>(vasandilaksan@gmail.com).
 
 Happy coding and stay secure!
