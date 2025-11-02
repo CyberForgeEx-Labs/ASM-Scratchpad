@@ -62,25 +62,26 @@ To get the most out of this repository, you'll need:
 
 ## Repository Structure
 
-```
-ASM-Scratchpad/
-├── basics/
-│   ├── hello-world/          # Simple output via system calls
-│   ├── registers/            # Manipulating CPU registers
-│   └── arithmetic/           # Basic operations and flags
-├── memory/
-│   ├── stack-basics/         # Pushing/popping data on the stack
-│   ├── heap-allocation/      # Dynamic memory with brk/sbrk
-│   └── buffer-overflow/      # Demonstrating overflows and exploits
-├── system-calls/
-│   ├── read-write/           # File I/O operations
-│   ├── execve/               # Spawning processes
-│   └── socket-basics/        # Network programming in Assembly
-├── advanced/
-│   ├── shellcode/            # Writing position-independent code
-│   ├── format-strings/       # Exploiting format vulnerabilities
-│   └── rop-gadgets/          # Introduction to return-oriented programming
-└── README.md                 # This file
+```mermaid
+mindmap
+  root((<span style="color:#2C3E50">ASM-Scratchpad</span>))
+    <span style="color:#3498DB">basics</span>
+      <span style="color:#3498DB">hello-world</span>
+      <span style="color:#3498DB">registers</span>
+      <span style="color:#3498DB">arithmetic</span>
+    <span style="color:#27AE60">memory</span>
+      <span style="color:#27AE60">stack-basics</span>
+      <span style="color:#27AE60">heap-allocation</span>
+      <span style="color:#27AE60">buffer-overflow</span>
+    <span style="color:#E74C3C">system-calls</span>
+      <span style="color:#E74C3C">read-write</span>
+      <span style="color:#E74C3C">execve</span>
+      <span style="color:#E74C3C">socket-basics</span>
+    <span style="color:#9B59B6">advanced</span>
+      <span style="color:#9B59B6">shellcode</span>
+      <span style="color:#9B59B6">format-strings</span>
+      <span style="color:#9B59B6">rop-gadgets</span>
+    <span style="color:#F39C12">README.md</span>
 ```
 
 Each subfolder contains:
