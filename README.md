@@ -2,66 +2,39 @@
   ASM-Scratchpad
 </h1>
 
-A collection of Assembly language practice code focused on understanding system calls, memory architecture, and low-level mechanics as a foundation for security analysis. This repository is inspired by *The Art of Exploitation* by Jon Erickson, which emphasizes hands-on learning of low-level programming to uncover vulnerabilities and build secure systems.
+A collection of x86/x64 assembly language examples and exercises, organized from fundamentals to advanced shellcoding techniques.
 
 ## Overview
 
-This repository serves as a practical resource for developers, security researchers, and enthusiasts interested in diving into Assembly language (primarily x86 and x86-64) with a security-oriented perspective. By exploring core concepts like system calls, memory management, and low-level operations, you'll gain insights into how software interacts with hardware and operating systems—essential knowledge for vulnerability analysis, exploit development, and defensive programming.
+ASM-Scratchpad is a learning repository designed for understanding low-level programming, system architecture, and security concepts through hands-on assembly language examples. This project covers everything from basic register manipulation to advanced exploitation techniques.
 
-The code examples are designed to be simple, educational, and progressively challenging. They demonstrate fundamental techniques while highlighting potential security pitfalls, such as buffer overflows, format string vulnerabilities, and shellcode injection.
+## Project Structure
 
-## Goals
+### 1. Basics
+Fundamental concepts to get started with assembly programming:
+- **hello-world** - Your first assembly program, understanding program structure and basic output.
+- **registers** - Working with CPU registers, data movement, and register operations.
+- **arithmetic** - Basic arithmetic operations, flags, and mathematical computations.
 
-- **Build Foundational Skills**: Master Assembly basics, including registers, instructions, and syntax.
-- **Understand System Interactions**: Learn how Assembly code interfaces with the OS via system calls.
-- **Explore Security Implications**: Analyze memory layouts, stack/heap dynamics, and common exploitation vectors.
-- **Hands-On Practice**: Provide runnable code snippets for experimentation in a safe, controlled environment.
-- **Inspire Further Learning**: Encourage users to extend examples for real-world security scenarios, like reverse engineering or penetration testing.
+### 2. Memory
+Understanding memory management and organization:
+- **stack-basics** - Stack operations, push/pop, stack frames, and calling conventions.
+- **heap-allocation** - Dynamic memory allocation using system calls.
+- **buffer-overflow** - Understanding buffer overflows and memory corruption vulnerabilities.
 
-## Features
+### 3. System Calls
+Interacting with the operating system kernel:
+- **read-write** - File I/O operations using system calls.
+- **execve** - Process execution and program loading.
+- **socket-basics** - Network programming fundamentals with sockets.
 
-- **Curated Examples**: Code organized by topics, from basic "Hello World" to advanced topics like custom shellcode.
-- **Cross-Platform Focus**: Primarily Linux-based (using NASM assembler).
-- **Security Annotations**: Comments in code explaining security-relevant aspects, such as address space layout randomization (ASLR) bypass or return-oriented programming (ROP) basics.
-- **Build Scripts**: Simple Makefiles or shell scripts for compiling and running examples.
-- **Resources Section**: Links to tools, books, and tutorials for deeper dives.
+### 4. Advanced
+Advanced topics and exploitation techniques:
+- **shellcode** - Writing and injecting position-independent shellcode.
+- **format-strings** - Format string vulnerabilities and exploitation.
+- **rop-gadgets** - Return-oriented programming and bypassing modern protections.
 
-## Prerequisites
-
-To get the most out of this repository, you'll need:
-- **Operating System**: Linux (e.g., Ubuntu) is recommended for native system call support.
-- **Assembler**: NASM (Netwide Assembler) – Install via `sudo apt install nasm` on Debian-based systems.
-- **Linker**: GNU ld (usually pre-installed on Linux).
-- **Debugger**: GDB (GNU Debugger) for stepping through code – Install via `sudo apt install gdb`.
-- **Basic Knowledge**: Familiarity with C programming and basic command-line usage is helpful.
-
-## Getting Started
-
-1. **Clone the Repository**:
-   ```console
-   git clone https://github.com/CyberForgeEx/ASM-Scratchpad.git
-   ```
-
-2. **Navigate to the Project**:
-   ```console
-   cd ASM-Scratchpad
-   ```
-
-3. **Compile and Run an Example**:
-   - Go to a specific example folder.
-   - Assemble the code: `nasm -f elf32 example.asm -o example.o` (changed the switch based on architecture)
-   - Link: `ld example.o -o example`.
-   - Run: `./example`.
-   - Debug: `gdb -q ./example`.
-
-4. **Disable Security Features for Learning** (Optional, with Caution):
-   - To observe vulnerabilities like buffer overflows, temporarily disable ASLR: `echo 0 | sudo tee /proc/sys/kernel/randomize_va_space`.
-   - Remember to re-enable it afterward: `echo 2 | sudo tee /proc/sys/kernel/randomize_va_space`.
-
-**Warning**: These examples are for educational purposes only. Do not run untrusted code on production systems, and always practice in isolated environments like virtual machines.
-
-## Repository Structure
-
+## Mind-Map
 ```mermaid
 mindmap
   root((<span style="color:#2C3E50">ASM-Scratchpad</span>))
@@ -84,23 +57,65 @@ mindmap
     <span style="color:#F39C12">README.md</span>
 ```
 
-Each subfolder contains:
-- `.asm` files: Assembly source code with detailed comments.
-- `README.md`: Topic-specific explanations, security notes, and run instructions.
+##  Getting Started
 
-## Inspiration
+### Prerequisites
+- NASM (Netwide Assembler) or similar assembler
+- GCC or compatible linker
+- Linux operating system (recommended)
+- Basic understanding of computer architecture.
 
-Main inspiration from *The Art of Exploitation* by Jon Erickson, a seminal book on low-level security. It adapts concepts from the book into standalone Assembly practices, encouraging users to explore exploitation techniques ethically.
+### Building Examples
 
-## Resources
+```bash
+# Assemble an x64 program
+nasm -f elf64 example.asm -o example.o
 
-- **Books**: *The Art of Exploitation* (Jon Erickson), *Hacking: The Art of Exploitation* (same author).
-- **Tools**: NASM Documentation, GDB Cheat Sheet, strace for syscall tracing.
+# Link the object file
+ld example.o -o example
+
+# Run the executable
+./example
+```
+
+For 32-bit programs:
+```bash
+nasm -f elf32 example.asm -o example.o
+ld -m elf_i386 example.o -o example
+```
+
+## Learning Path
+
+1. **Start with Basics** - Build a strong foundation with hello-world, registers, and arithmetic.
+2. **Understand Memory** - Learn stack operations before moving to heap and vulnerabilities.
+3. **Master System Calls** - Essential for real-world programming and exploitation.
+4. **Explore Advanced Topics** - Apply your knowledge to security and exploitation techniques.
 
 ## Disclaimer
 
-The code in this repository is for learning only. Misuse for malicious purposes is strictly prohibited and may violate laws. Always conduct security research ethically and legally.
+This repository contains educational material about security vulnerabilities and exploitation techniques. All examples are provided for **educational purposes only**. 
 
-For questions or feedback, open an issue or contact me <mail>(vasandilaksan@gmail.com).
+- Only use these techniques in controlled, authorized environments.
+- Never attempt exploitation on systems you don't own or have explicit permission to test.
+- Understand and comply with applicable laws and regulations.
 
-Happy coding and stay secure!
+## Tools & Resources
+
+### Recommended Tools
+- **GDB** - GNU Debugger for debugging assembly programs
+- **objdump** - Examining object files and disassembly
+- **strace** - Tracing system calls
+
+### Additional Resources
+- Intel/AMD Architecture Manuals
+- Linux System Call Reference
+- Security research papers and writeups
+
+
+##  Acknowledgments
+
+Created for learners interested in low-level programming, computer architecture, and security research.
+
+---
+
+**If you like my project please give it a star**
