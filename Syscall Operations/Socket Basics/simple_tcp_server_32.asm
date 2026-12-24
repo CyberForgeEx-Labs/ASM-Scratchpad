@@ -20,15 +20,17 @@ _start:
     int 0x80
     mov [sockfd], eax
     
-    ; bind(sockfd, {AF_INET, port, 0.0.0.0}, 16)
+    ; bind(sockfd, &sockaddr_in{AF_INET, port, INADDR_ANY}, 16)
+    sub esp, 8          ; sin_zero padding (sockaddr_in is 16 bytes)
     push 0              ; INADDR_ANY
-    push word [port]    ; port
+    push word [port]    ; port (network byte order)
     push word 2         ; AF_INET
+    mov edx, esp        ; edx = &sockaddr_in
     
     mov eax, 102        ; sys_socketcall
     mov ebx, 2          ; SYS_BIND
     push 16             ; addrlen
-    push esp            ; addr
+    push edx            ; addr
     push dword [sockfd] ; sockfd
     mov ecx, esp
     int 0x80
