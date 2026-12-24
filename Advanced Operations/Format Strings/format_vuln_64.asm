@@ -9,6 +9,7 @@ section .bss
 section .text
     global _start
     extern printf
+    extern fflush
 
 _start:
     ; Read user input
@@ -22,6 +23,10 @@ _start:
     mov rdi, buffer     ; first argument
     xor rax, rax        ; no vector registers
     call printf         ; printf(buffer) - DANGEROUS!
+    
+    ; Flush libc stdout before raw exit syscall (piped stdout is fully buffered)
+    xor rdi, rdi        ; NULL = flush all streams
+    call fflush
     
     ; Can leak 'secret' or write arbitrary memory with:
     ; Input: %p.%p.%p.%p to leak stack/register values

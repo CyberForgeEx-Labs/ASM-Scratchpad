@@ -9,6 +9,7 @@ section .bss
 section .text
     global _start
     extern printf
+    extern fflush
 
 _start:
     ; Read user input
@@ -21,6 +22,11 @@ _start:
     ; VULNERABLE: User input used as format string
     push buffer
     call printf         ; printf(buffer) - DANGEROUS!
+    add esp, 4
+    
+    ; Flush libc stdout before raw exit syscall (piped stdout is fully buffered)
+    push 0              ; NULL = flush all streams
+    call fflush
     add esp, 4
     
     ; Can leak 'secret' or write arbitrary memory with:
