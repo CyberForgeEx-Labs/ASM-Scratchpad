@@ -11,10 +11,10 @@ section .text
     global _start
 
 _start:
-    ; open(filename, O_CREAT|O_WRONLY, 0644)
+    ; open(filename, O_WRONLY|O_CREAT|O_TRUNC, 0644)
     mov eax, 5          ; sys_open
     mov ebx, filename
-    mov ecx, 0x241      ; O_CREAT|O_WRONLY
+    mov ecx, 0x241      ; O_WRONLY|O_CREAT|O_TRUNC
     mov edx, 0644o      ; permissions
     int 0x80
     mov [fd], eax       ; save file descriptor
